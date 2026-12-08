@@ -177,7 +177,7 @@ def get_today_reward(sign_count=None):
         name = daily.get("prize_name", "").strip()
         num = daily.get("prize_num", 0)
         point = daily.get("add_point", 0)
-        daily_str = f"{name} x{num} + {point} 积分"
+        daily_str = f"{name} x{num} + {point} 積分"
 
     milestone = total_list.get(today_key, {})
     milestone_str = None
@@ -186,9 +186,9 @@ def get_today_reward(sign_count=None):
         name = (milestone.get("prize_name") or "").strip()
         num = milestone.get("prize_num", 0)
         if name:
-            milestone_str = f"{name} x{num} + {point} 积分"
+            milestone_str = f"{name} x{num} + {point} 積分"
         elif point:
-            milestone_str = f"+{point} 积分"
+            milestone_str = f"+{point} 積分"
 
     return daily_str, milestone_str
 
@@ -228,7 +228,7 @@ def main():
         return "No UMA_COOKIES set"
 
     if not net.open_route(SESSION, f"{BASE_URL}/"):
-        return "无法连接网站"
+        return "無法連接網站"
 
     # Check status first
     status = get_status()
