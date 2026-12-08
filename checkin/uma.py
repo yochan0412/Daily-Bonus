@@ -262,7 +262,7 @@ def main():
                     sign_str += f"（{sign_time}）"
                 msg.append({"name": "本月簽到", "value": sign_str})
         else:
-            msg.append({"name": "簽到信息", "value": f'簽到失敗: {result.get("message", "unknown")}'})
+            msg.append({"name": "簽到訊息", "value": f'簽到失敗: {result.get("message", "unknown")}'})
 
     # Query monthly record (if not already fetched)
     if "本月簽到" not in [m["name"] for m in msg]:
