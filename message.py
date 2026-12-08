@@ -26,7 +26,7 @@ def run_module(main, attempts=3, delay=10):
             last_error = e
             if attempt < attempts:
                 time.sleep(delay)
-    return f"模块异常（重试 {attempts} 次后仍失败）：{last_error}"
+    return f"模塊異常（重試 {attempts} 次後仍失敗）：{last_error}"
 
 
 def send_message(content, attempts=3, delay=15):
@@ -39,7 +39,7 @@ def send_message(content, attempts=3, delay=15):
             if attempt < attempts:
                 time.sleep(delay)
             else:
-                print(f"Telegram 发送失败：{e}")
+                print(f"Telegram 發送失敗：{e}")
     return False
 
 
@@ -64,7 +64,7 @@ if __name__ == "__main__":
         content_lst.append(f"「网易云音乐」\n{run_module(netease.main)}")
 
     content_lst.append(
-        f"开始时间: {utc_time}\n" f"任务用时: {int(time.time() - start_time)} 秒\n"
+        f"開始時間: {utc_time}\n" f"任務用時: {int(time.time() - start_time)} 秒\n"
     )
     content = "\n————————————\n\n".join(content_lst)
 
