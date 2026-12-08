@@ -51,8 +51,23 @@ jobs:
         
       - name: Send Discord Notification
         run: |
-          if [ -n "$DISCORD_WEBHOOK" ]; then
-            export LOG_CONTENT=\$(tail -c 1500 result.log)
-            PAYLOAD=\$(python3 -c 'import json, os; print(json.dumps({"content": "🐎 **《賽馬娘》每日簽到執行結果**\n```text\n" + os.environ.get("LOG_CONTENT", "無執行紀錄") + "\n```"}))')
-            curl -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$DISCORD_WEBHOOK"
+          if [ -n "\$DISCORD_WEBHOOK" ]; then
+            python3 - << 'EOF'
+          import json, os, urllib.request
+
+          log_text = "無執行紀錄"
+          if os.path.exists("result.log"):
+              with open("result.log", "r", encoding="utf-8", errors="ignore") as f:
+                  log_text = f.read()[-1500:]
+          payload = json.dumps({
+            "content": "🐎 **《賽馬娘》每日簽到執行結果**\n```text\n" + log_text + "\n```"
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              os.environ["DISCORD_WEBHOOK"],
+              data=payload,
+              headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
+          )
+          urllib.request.urlopen(req)
+          EOF
           fi
