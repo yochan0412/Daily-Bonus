@@ -233,52 +233,52 @@ def main():
     # Check status first
     status = get_status()
     if status == 1:
-        msg.append({"name": "签到信息", "value": "今日已签到"})
+        msg.append({"name": "簽到訊息", "value": "今日已簽到"})
         total, sign_time = get_record()
         daily, milestone = get_today_reward(total)
         if daily:
-            msg.append({"name": "今日奖励", "value": daily})
+            msg.append({"name": "今日獎勵", "value": daily})
         if milestone:
-            msg.append({"name": "累计签到奖励", "value": milestone})
+            msg.append({"name": "累計簽到獎勵", "value": milestone})
         if total > 0:
-            sign_str = f"已签到 {total} 天"
+            sign_str = f"已簽到 {total} 天"
             if sign_time:
                 sign_str += f"（{sign_time}）"
-            msg.append({"name": "本月签到", "value": sign_str})
+            msg.append({"name": "本月簽到", "value": sign_str})
     else:
         # Not signed or status unknown: the sign API is the source of truth
         result = check_in()
         if result.get("code") == 0:
-            msg.append({"name": "签到信息", "value": "签到成功"})
+            msg.append({"name": "簽到訊息", "value": "簽到成功"})
             total, sign_time = get_record()
             daily, milestone = get_today_reward(total)
             if daily:
-                msg.append({"name": "今日奖励", "value": daily})
+                msg.append({"name": "今日獎勵", "value": daily})
             if milestone:
-                msg.append({"name": "累计签到奖励", "value": milestone})
+                msg.append({"name": "累計簽到獎勵", "value": milestone})
             if total > 0:
-                sign_str = f"已签到 {total} 天"
+                sign_str = f"已簽到 {total} 天"
                 if sign_time:
                     sign_str += f"（{sign_time}）"
-                msg.append({"name": "本月签到", "value": sign_str})
+                msg.append({"name": "本月簽到", "value": sign_str})
         else:
-            msg.append({"name": "签到信息", "value": f'签到失败: {result.get("message", "unknown")}'})
+            msg.append({"name": "簽到信息", "value": f'簽到失敗: {result.get("message", "unknown")}'})
 
     # Query monthly record (if not already fetched)
-    if "本月签到" not in [m["name"] for m in msg]:
+    if "本月簽到" not in [m["name"] for m in msg]:
         total, sign_time = get_record()
         if total > 0:
-            msg.append({"name": "本月签到", "value": f"已签到 {total} 天"})
+            msg.append({"name": "本月簽到", "value": f"已簽到 {total} 天"})
 
     # Query point balance
     points = get_draw_assert()
     if points:
-        msg.append({"name": "积分余额", "value": f"可用 {points.get('available', '?')}，总计 {points.get('total', '?')}"})
+        msg.append({"name": "積分餘額", "value": f"可用 {points.get('available', '?')}，總計 {points.get('total', '?')}"})
 
     return "\n".join([f"{one.get('name')}: {one.get('value')}" for one in msg])
 
 
 if __name__ == "__main__":
-    print(" Uma 签到开始 ".center(60, "="))
+    print(" Uma 簽到開始 ".center(60, "="))
     print(main())
-    print(" Uma 签到结束 ".center(60, "="), "\n")
+    print(" Uma 簽到結束 ".center(60, "="), "\n")
