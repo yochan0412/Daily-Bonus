@@ -2,7 +2,7 @@ name: Daily Bonus
 
 on:
   schedule:
-    - cron: '30 23 * * *'
+    - cron: '00 06 * * *'
   workflow_dispatch:
 
 jobs:
@@ -20,6 +20,7 @@ jobs:
       NETEASE_MUSIC_COOKIES: ${{ secrets.NETEASE_MUSIC_COOKIES }}
       TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
       TG_USER_ID: ${{ secrets.TG_USER_ID }}
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
     steps:
       - name: Checkout repo
@@ -46,4 +47,12 @@ jobs:
         run: sudo apt-get install -y xvfb
 
       - name: Check-in
-        run: xvfb-run -a uv run python ./message.py
+        run: xvfb-run -a uv run python ./message.py | tee result.log
+        
+      - name: Send Discord Notification
+        run: |
+          if [ -n "$DISCORD_WEBHOOK" ]; then
+            export LOG_CONTENT=\$(tail -c 1500 result.log)
+            PAYLOAD=\$(python3 -c 'import json, os; print(json.dumps({"content": "🐎 **《賽馬娘》每日簽到執行結果**\n```text\n" + os.environ.get("LOG_CONTENT", "無執行紀錄") + "\n```"}))')
+            curl -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$DISCORD_WEBHOOK"
+          fi
