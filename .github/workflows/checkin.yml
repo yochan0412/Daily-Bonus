@@ -2,7 +2,8 @@ name: Daily Bonus
 
 on:
   schedule:
-    - cron: '17 11 * * *'
+    - cron: '23 06 * * *'
+      timezone: 'Asia/Taipei'
   workflow_dispatch:
 
 jobs:
@@ -23,6 +24,21 @@ jobs:
       DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
     steps:
+      - name: Check schedule time
+
+        run: |
+
+          echo "Event: ${{ github.event_name }}"
+
+          echo "Schedule: ${{ github.event.schedule }}"
+
+          echo "UTC time:"
+
+          date -u
+
+          echo "Taiwan time:"
+
+          TZ=Asia/Taipei date
       - name: Checkout repo
         uses: actions/checkout@v7
 
